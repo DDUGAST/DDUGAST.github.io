@@ -72,7 +72,8 @@ h2{font:600 1.25rem/1.24 Montserrat,sans-serif;margin:0}
 @media (max-width:650px){#controls{margin-top:5px;padding-top:5px;gap:2px}.simLabel,.rule{display:none}#controls button{font-size:.875rem;gap:6px}#controls #speed{min-width:41px;padding-inline:7px}#controls .icon{min-width:33px;padding:5px}#panel{padding:14px}}
 @media(max-height:500px) and (orientation:landscape){body{padding:6px}#display{width:min(100%,calc((100vh - 12px)*1.5));width:min(100%,calc((100dvh - 12px)*1.5))}}
 @media(prefers-reduced-motion:reduce){#display.boot image{animation:none}#screen{transition:none}}
-body.embedded{padding:0}
+body.embedded{padding:0;overflow:hidden}
+body.embedded .sr{top:0;left:0}
 body.embedded #display{width:100%}
 body.embedded main{max-width:960px}
 #touch .action:hover{background:#ffffff06}
