@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dominique DUGAST – Wattmètre INA228 et projets électroniques</title>
   <meta name="author" content="Dominique DUGAST">
-  <meta name="description" content="Du capteur INA228 au fichier CSV, découvrez le logiciel de mon wattmètre sur ESP32-S3, mes circuits imprimés et mes modèles 3D.">
+  <meta name="description" content="Les réalisations électroniques de Dominique DUGAST (Dφ). Wattmètre INA228 sur ESP32-S3, acquisition de données, circuits imprimés et modèles 3D.">
   <link rel="icon" type="image/webp" href="images/dphi.webp">
   <link rel="stylesheet" href="accueil.css">
 </head>
@@ -36,7 +36,7 @@
         <a href="#modeles">Modèles 3D</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="github" target="_blank" rel="noopener" href="https://github.com/DDUGAST?tab=repositories" aria-label="Mes dépôts publics sur GitHub">GitHub <svg aria-hidden="true"><use href="#externe"/></svg></a>
+      <a class="github" target="_blank" rel="noopener" href="https://github.com/DDUGAST?tab=repositories" aria-label="Dépôts publics de Dominique DUGAST sur GitHub">GitHub <svg aria-hidden="true"><use href="#externe"/></svg></a>
     </div>
   </header>
 
@@ -47,11 +47,11 @@
           <div class="texte">
             <p class="rubrique"><svg aria-hidden="true" viewBox="0 0 46 20"><path d="M1 10h10l4-7 6 14 5-10 3 3h16"/></svg>Instrumentation en courant continu</p>
             <h1 id="titre">Wattmètre <span>INA228</span></h1>
-            <p class="intro">J’ai conçu ce wattmètre pour suivre la puissance absorbée par un montage et mesurer l’énergie qu’il consomme sur toute la durée d’un essai.</p>
-            <p>J’ai réparti le travail entre les deux cœurs de l’ESP32-S3. L’un continue à lire l’INA228 pendant que l’autre actualise l’écran et enregistre les mesures sur la carte microSD.</p>
+            <p class="intro">Ce wattmètre suit la consommation d’un montage en courant continu. Lors d’un essai de décharge, il mesure la capacité restituée par la batterie.</p>
+            <p>Un appui sur la tension, le courant ou la puissance ouvre la courbe correspondante. Deux compteurs indiquent l’énergie fournie (Wh) et la quantité d’électricité (Ah) depuis le début de l’essai.</p>
             <div class="actions">
-              <a class="principal" target="_blank" rel="noopener" href="https://dphi.ddugast.fr/electronique/Wattmetre_ina228/">Lire l’article sur Dφ <svg aria-hidden="true"><use href="#externe"/></svg></a>
-              <a class="secondaire" href="#logiciel">Côté logiciel <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+              <a class="principal" target="_blank" rel="noopener" href="https://dphi.ddugast.fr/electronique/Wattmetre_ina228/">Le montage sur Dφ <svg aria-hidden="true"><use href="#externe"/></svg></a>
+              <a class="secondaire" href="#logiciel">Le logiciel <svg aria-hidden="true"><use href="#fleche"/></svg></a>
             </div>
           </div>
 
@@ -61,44 +61,44 @@
               <input class="choix" type="radio" name="vue" id="compteurs">
               <input class="choix" type="radio" name="vue" id="courbe-tension">
               <div class="dalle" aria-live="polite">
-                <img class="mesures" src="ina228-mesures.png" width="480" height="320" alt="Exemple de mesures instantanées à 12,48 V et 1,25 A, soit 15,60 W.">
-                <img class="compteurs" src="ina228-compteurs.png" width="480" height="320" alt="En 20 minutes, les compteurs indiquent 5,2 Wh et 1 500 coulombs.">
-                <img class="courbe" src="ina228-courbe.png" width="480" height="320" alt="Courbe de tension sur 20 minutes avec une baisse autour de la dixième minute.">
+                <img class="mesures" src="ina228-mesures.png" width="480" height="320" alt="Tension, courant et puissance avec les valeurs minimales et maximales de chaque mesure.">
+                <img class="compteurs" src="ina228-compteurs.png" width="480" height="320" alt="Quantité d'électricité (Q) en C et Ah, énergie (E) en J et Wh, durée de l’essai.">
+                <img class="courbe" src="ina228-courbe.png" width="480" height="320" alt="Courbe de tension montrant une chute passagère au milieu de l’essai.">
               </div>
               <div class="commandes">
                 <label for="mesures"><svg aria-hidden="true"><use href="#ecran"/></svg>Mesures</label>
-                <label for="compteurs"><svg aria-hidden="true"><use href="#energie"/></svg>Énergie et charge</label>
+                <label for="compteurs"><svg aria-hidden="true"><use href="#energie"/></svg>Compteurs E/Q</label>
                 <label for="courbe-tension"><svg aria-hidden="true"><use href="#courbe"/></svg>Courbe</label>
               </div>
             </div>
-            <figcaption>Écran Guition JC3248W535 · valeurs simulées</figcaption>
+            <figcaption>Aperçu de l’écran tactile Guition JC3248W535</figcaption>
           </figure>
         </div>
       </div>
 
       <section id="logiciel" class="largeur logiciel" aria-labelledby="titre-logiciel">
         <div class="ligne">
-          <h2 id="titre-logiciel">Du capteur au fichier CSV</h2>
+          <h2 id="titre-logiciel">Le logiciel embarqué</h2>
           <span class="outils">C++ · PlatformIO · FreeRTOS</span>
         </div>
         <div class="etapes">
           <section>
-            <h3><svg aria-hidden="true"><use href="#puce"/></svg>Acquisition</h3>
-            <p>L’ESP32-S3 interroge le capteur en I²C à 400 kHz. Il horodate chaque mesure et la stocke en mémoire tampon, à l’une des six cadences disponibles.</p>
+            <h3><svg aria-hidden="true"><use href="#puce"/></svg>Acquisition sur ESP32-S3</h3>
+            <p>Un cœur de l’ESP32-S3 lit l’INA228 et horodate les mesures. L’acquisition se poursuit pendant que le second cœur actualise l’écran et écrit sur la carte microSD.</p>
           </section>
           <section>
             <h3><svg aria-hidden="true"><use href="#ecran"/></svg>Écran et navigateur</h3>
-            <p>En Wi-Fi, le navigateur reproduit l’écran du wattmètre. Pour afficher une courbe, un clic et un appui sur la dalle tactile déclenchent la même fonction.</p>
+            <p>L’ESP32-S3 héberge une interface web accessible en Wi-Fi. Le téléphone et le wattmètre affichent la même courbe et partagent les commandes de mesure.</p>
           </section>
           <section>
-            <h3><svg aria-hidden="true"><use href="#memoire"/></svg>Enregistrement</h3>
-            <p>Le logiciel prépare une ligne par mesure, puis écrit le fichier CSV par blocs de 16 Kio au maximum pour limiter les accès à la microSD.</p>
+            <h3><svg aria-hidden="true"><use href="#memoire"/></svg>Enregistrement CSV</h3>
+            <p>Six cadences permettent d’adapter le relevé à la durée de l’essai. Les fichiers horodatés se récupèrent par USB-C et s’ouvrent dans un tableur.</p>
           </section>
         </div>
         <details>
-          <summary>Pourquoi le compteur de charge dérivait-il à courant nul ?</summary>
-          <p>Lors d’un essai sans courant dans le shunt, le compteur a perdu 0,037786 C en dix minutes. Cela correspond à un courant apparent d’environ −63 µA. L’INA228 conserve le courant et la charge dans deux registres distincts. Corriger la valeur du courant à l’écran laissait donc le compteur dériver.</p>
-          <p>J’ai ajouté un étalonnage du zéro qui mesure les deux écarts pendant dix minutes. L’ESP32-S3 les mémorise et corrige ensuite le courant et la charge séparément.</p>
+          <summary>Étalonnage du zéro pour les essais de longue durée</summary>
+          <p>Un décalage de courant à peine perceptible à l’écran peut fausser le bilan d’une décharge de plusieurs heures. L’INA228 utilise deux registres distincts pour le courant et la quantité d’électricité. Chacun demande sa propre correction.</p>
+          <p>Pendant dix minutes sans courant dans le shunt, le logiciel mesure le décalage du courant et la dérive du compteur Q. L’ESP32-S3 mémorise les deux corrections pour les essais suivants.</p>
         </details>
       </section>
     </article>
@@ -106,7 +106,7 @@
     <div class="autres">
       <section id="circuits" class="largeur" aria-labelledby="titre-circuits">
         <h2 id="titre-circuits">Circuits imprimés</h2>
-        <p>Je dessine mes schémas et je réalise le routage de mes circuits avec <a target="_blank" rel="noopener" href="https://u.easyeda.com/">EasyEDA</a>. Je partage aussi ces projets sur <a target="_blank" rel="noopener" href="https://oshwlab.com/ddugast">OSHWLab</a>.</p>
+        <p>Les schémas et les tracés des circuits imprimés sont disponibles dans <a target="_blank" rel="noopener" href="https://u.easyeda.com/">EasyEDA</a>. Chaque projet dispose aussi d’une fiche sur <a target="_blank" rel="noopener" href="https://oshwlab.com/ddugast">OSHWLab</a>.</p>
         <div class="circuit">
           <h3>Platine d’expérimentation</h3>
           <div class="liens">
@@ -146,12 +146,12 @@
 
     <section class="largeur contact" id="contact" aria-labelledby="titre-contact">
       <div>
-        <h2 id="titre-contact">À propos de moi</h2>
-        <p>Je m’appelle Dominique DUGAST. Je partage ici mes réalisations en électrotechnique, en électronique et en développement web.</p>
+        <h2 id="titre-contact">À propos de l’auteur</h2>
+        <p>Dominique DUGAST (Dφ) conçoit des montages électroniques et développe leurs interfaces de mesure. Ses projets associent électrotechnique, programmation embarquée et développement web.</p>
       </div>
       <div>
         <h2>Contact</h2>
-        <p>Une question ou un projet en commun ?<br><a href="mailto:contact@ddugast.fr">contact@ddugast.fr</a></p>
+        <p>Questions techniques et collaborations<br><a href="mailto:contact@ddugast.fr">contact@ddugast.fr</a></p>
       </div>
     </section>
   </main>
