@@ -30,7 +30,7 @@ svg {
 }
 .symboles { position: absolute; width: 0; height: 0; }
 .largeur { width: min(91%, 1140px); margin: 0 auto; }
-.skip, .choix {
+.skip {
   position: absolute;
   overflow: hidden;
   width: 1px;
@@ -104,7 +104,6 @@ h1 span { color: var(--bleu); }
 .secondaire { padding: .55rem 0; }
 .secondaire:hover { text-decoration: underline; }
 .apercu { max-width: 506px; width: 100%; margin: 0 auto; }
-.vues { position: relative; }
 .dalle {
   padding: clamp(8px, 1vw, 12px);
   background: #111820;
@@ -113,37 +112,39 @@ h1 span { color: var(--bleu); }
   box-shadow: inset 0 2px 2px #788796, inset 0 0 0 3px #344150, 0 3px 0 #020d1a,
               0 8px 11px -6px #082c5480, 0 24px 35px -22px #082c5459;
 }
-.dalle img { display: none; width: 100%; height: auto; border-radius: 8px; }
-#mesures:checked ~ .dalle .mesures,
-#compteurs:checked ~ .dalle .compteurs,
-#courbe-tension:checked ~ .dalle .courbe { display: block; }
-.commandes {
-  display: flex;
-  justify-content: center;
-  gap: clamp(.5rem, 1.6vw, 1.7rem);
-  margin: 1rem 0 .4rem;
+/* L'écran est interactif. La version imprimée garde une vue fixe. */
+.afficheur-ina228 {
+  position: relative;
+  height: 0;
+  padding-bottom: 66.666667%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #101010;
 }
-.commandes label {
-  display: flex;
+.afficheur-ina228 img,
+.afficheur-ina228 iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  background: #101010;
+}
+.apercu figcaption { display: grid; justify-items: center; gap: .3rem; margin-top: 1.15rem; }
+.apercu figcaption a {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: .5em;
-  padding: .64rem .28rem;
-  min-height: 44px;
-  color: #375570;
-  font-weight: 600;
-  font-size: .94rem;
-  border-bottom: 3px solid transparent;
-  cursor: pointer;
+  padding: .38rem .5rem;
+  font-size: .96rem;
+  font-weight: 650;
 }
-.commandes svg { width: 1.2em; height: 1.2em; }
-.commandes label:hover { color: #003e85; border-color: #9cbdda; }
-#mesures:checked ~ .commandes [for="mesures"],
-#compteurs:checked ~ .commandes [for="compteurs"],
-#courbe-tension:checked ~ .commandes [for="courbe-tension"] { color: #005bb5; border-color: currentColor; }
-#mesures:focus-visible ~ .commandes [for="mesures"],
-#compteurs:focus-visible ~ .commandes [for="compteurs"],
-#courbe-tension:focus-visible ~ .commandes [for="courbe-tension"] { outline: 3px solid #ba4507; outline-offset: 2px; }
+.apercu figcaption svg { stroke-width: 2; }
+@media screen { .afficheur-ina228 img { display: none; } }
+@media print { .apercu figcaption { display: none; } }
 figcaption { text-align: center; font-size: .84rem; color: #4a637c; }
 
 /* Notes de développement et autres réalisations */
@@ -193,8 +194,6 @@ footer svg { transform: rotate(180deg); }
   .intro + p { font-size: .96rem; }
   .actions { column-gap: 1rem; }
   .actions a { font-size: .94rem; }
-  .commandes { gap: .6rem; }
-  .commandes label { font-size: .855rem; }
   .liens { gap: .6rem 1rem; }
   .etapes h3 { font-size: 1.05rem; }
 }
@@ -210,7 +209,6 @@ footer svg { transform: rotate(180deg); }
   h1 { font-size: clamp(2.1rem, 8.7vw, 3.3rem); }
   .intro + p { max-width: none; margin-top: .7rem; }
   .actions { margin-top: 1.15rem; }
-  .commandes { margin-top: .8rem; }
   .ligne, .circuit { align-items: flex-start; flex-direction: column; }
   .logiciel, #circuits, .contact { padding: 2rem 0; }
   .etapes { grid-template-columns: 1fr; gap: 1.35rem; margin: 1.4rem 0; }
@@ -229,9 +227,6 @@ footer svg { transform: rotate(180deg); }
   .actions { gap: .25rem .86rem; }
   .actions a { font-size: .88rem; gap: .38em; }
   .principal { padding: .77rem .88rem; }
-  .commandes { justify-content: space-evenly; gap: .4rem; }
-  .commandes label { padding: .25rem .1rem; font-size: .84rem; }
-  .commandes svg { display: none; }
   figcaption { font-size: .77rem; }
   .liens a { font-size: .81rem; }
   .liens { gap: .3rem .6rem; }
@@ -248,10 +243,8 @@ footer svg { transform: rotate(180deg); }
 @supports not (aspect-ratio: 16 / 9) {
   .identite img, .rubrique svg, .etapes svg { margin-right: .55rem; }
   .github svg, .actions svg { margin-left: .5em; }
-  .commandes svg { margin-right: .32em; }
   .secondaire { margin-left: 1rem; }
   .liens a + a { margin-left: .8em; }
-  .commandes label { margin: 0 .4em; }
   iframe { height: 27vw; min-height: 205px; }
   @media (min-width: 851px) {
     nav a + a, .github { margin-left: 1.5rem; }
@@ -263,7 +256,7 @@ footer svg { transform: rotate(180deg); }
 }
 @media print {
   .projet, .autres { background: white; }
-  .projet::before, nav, .commandes, .secondaire, iframe, footer a { display: none; }
+  .projet::before, nav, .secondaire, iframe, footer a { display: none; }
   .principal { color: var(--bleu); background: transparent; padding: 0; }
   .dalle { box-shadow: none; padding: 0; }
   figure, .circuit, .etapes section, .modeles section { break-inside: avoid; }

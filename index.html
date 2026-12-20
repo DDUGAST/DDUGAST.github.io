@@ -7,7 +7,8 @@
   <meta name="author" content="Dominique DUGAST">
   <meta name="description" content="Les réalisations électroniques de Dominique DUGAST (Dφ). Wattmètre INA228 sur ESP32-S3, acquisition de données, circuits imprimés et modèles 3D.">
   <link rel="icon" type="image/webp" href="images/dphi.webp">
-  <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="accueil.css?v=ina228-sim-1">
+  <noscript><style>.afficheur-ina228 iframe, .apercu figcaption { display: none; } .afficheur-ina228 img { display: block; }</style></noscript>
 </head>
 <body id="haut">
   <a class="skip" href="#wattmetre">Aller au contenu</a>
@@ -55,23 +56,22 @@
             </div>
           </div>
 
-          <figure class="apercu">
-            <div class="vues" role="group" aria-label="Choisir un aperçu de l’écran du wattmètre">
-              <input class="choix" type="radio" name="vue" id="mesures" checked>
-              <input class="choix" type="radio" name="vue" id="compteurs">
-              <input class="choix" type="radio" name="vue" id="courbe-tension">
-              <div class="dalle" aria-live="polite">
-                <img class="mesures" src="ina228-mesures.png" width="480" height="320" alt="Tension, courant et puissance avec les valeurs minimales et maximales de chaque mesure.">
-                <img class="compteurs" src="ina228-compteurs.png" width="480" height="320" alt="Quantité d'électricité (Q) en C et Ah, énergie (E) en J et Wh, durée de l’essai.">
-                <img class="courbe" src="ina228-courbe.png" width="480" height="320" alt="Courbe de tension montrant une chute passagère au milieu de l’essai.">
-              </div>
-              <div class="commandes">
-                <label for="mesures"><svg aria-hidden="true"><use href="#ecran"/></svg>Mesures</label>
-                <label for="compteurs"><svg aria-hidden="true"><use href="#energie"/></svg>Compteurs E/Q</label>
-                <label for="courbe-tension"><svg aria-hidden="true"><use href="#courbe"/></svg>Courbe</label>
+          <figure class="apercu" id="simulateur">
+            <div class="dalle">
+              <div class="afficheur-ina228">
+                <img src="ina228-mesures.png" width="480" height="320"
+                     alt="Mesures de tension, de courant et de puissance sur le wattmètre INA228.">
+                <iframe title="Simulateur interactif du wattmètre INA228"
+                        src="./simulateur-ina228.html?integre=1"
+                        width="480" height="320" aria-describedby="aide-ina228"></iframe>
               </div>
             </div>
-            <figcaption>Aperçu de l’écran tactile Guition JC3248W535</figcaption>
+            <figcaption>
+              <span id="aide-ina228">Sélectionnez une mesure pour afficher sa courbe.</span>
+              <a href="./simulateur-ina228.html" target="_blank" rel="noopener">
+                Ouvrir le simulateur en grand <svg aria-hidden="true"><use href="#externe"/></svg>
+              </a>
+            </figcaption>
           </figure>
         </div>
       </div>
