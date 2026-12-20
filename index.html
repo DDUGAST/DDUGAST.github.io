@@ -62,7 +62,7 @@
                 <img src="ina228-mesures.png" width="480" height="320"
                      alt="Mesures de tension, de courant et de puissance sur le wattmètre INA228.">
                 <iframe title="Simulateur interactif du wattmètre INA228"
-                        src="./simulateur-ina228.html?integre=1"
+                        src="./simulateur-ina228.html?integre=1&amp;v=2"
                         width="480" height="320" aria-describedby="aide-ina228"></iframe>
               </div>
             </div>
@@ -73,6 +73,43 @@
               </a>
             </figcaption>
           </figure>
+          <script>
+            // Dφ héberge le simulateur de référence. L'écran local assure la continuité
+            // si le serveur ne répond pas ou si le navigateur refuse l'intégration.
+            (() => {
+              const figure = document.getElementById('simulateur');
+              const local = figure.querySelector('iframe');
+              const agrandir = figure.querySelector('figcaption a');
+              const source = new URL('https://dphi.ddugast.fr/electronique/Wattmetre_ina228/simulateur-ina228.html');
+              const distant = local.cloneNode(false);
+              distant.style.visibility = 'hidden';
+              distant.src = source.href + '?integre=1&origine=github';
+
+              function terminer(actif) {
+                clearTimeout(delai);
+                window.removeEventListener('message', reception);
+                if (!actif) {
+                  distant.remove();
+                  return;
+                }
+                agrandir.href = source.href;
+                // Un essai déjà commencé sur la copie locale doit pouvoir se terminer.
+                if (document.activeElement === local) {
+                  distant.remove();
+                  return;
+                }
+                local.remove();
+                distant.style.removeProperty('visibility');
+              }
+              function reception(e) {
+                if (e.origin === source.origin && e.source === distant.contentWindow &&
+                    e.data === 'dphi-ina228-pret') terminer(true);
+              }
+              const delai = window.setTimeout(() => terminer(false), 8000);
+              window.addEventListener('message', reception);
+              local.after(distant);
+            })();
+          </script>
         </div>
       </div>
 
