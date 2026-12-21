@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dominique DUGAST – Wattmètre INA228 et projets électroniques</title>
   <meta name="author" content="Dominique DUGAST">
-  <meta name="description" content="Les réalisations électroniques de Dominique DUGAST (Dφ). Wattmètre INA228 sur ESP32-S3, acquisition de données, circuits imprimés et modèles 3D.">
+  <meta name="description" content="Le wattmètre INA228 et son simulateur, les circuits imprimés et les modèles 3D de Dominique DUGAST (Dφ).">
   <link rel="icon" type="image/webp" href="images/dphi.webp">
-  <link rel="stylesheet" href="accueil.css?v=ina228-sim-1">
-  <noscript><style>.afficheur-ina228 iframe, .apercu figcaption { display: none; } .afficheur-ina228 img { display: block; }</style></noscript>
+  <link rel="stylesheet" href="accueil.css?v=projets-1">
+  <script defer src="navigation.js?v=1"></script>
+  <noscript><style>.afficheur-ina228 iframe,.apercu figcaption,.activer-3d{display:none} .afficheur-ina228 img{display:block}</style></noscript>
 </head>
 <body id="haut">
-  <a class="skip" href="#wattmetre">Aller au contenu</a>
+  <a class="skip" href="#contenu">Aller au contenu</a>
   <svg class="symboles" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
     <symbol id="externe" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="puce" viewBox="0 0 24 24">
@@ -26,36 +27,49 @@
     <symbol id="courbe" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l4-5 4 3 6-8"/></symbol>
     <symbol id="energie" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
     <symbol id="fleche" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="droite" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="carte" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><path d="M8 3v6l4 4v8m4-18v5m5 7h-5"/><circle cx="7" cy="15" r="1"/><circle cx="16" cy="10" r="1"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+    <symbol id="signal" viewBox="0 0 24 24"><path d="M2 12h3l3-7 4 14 4-11 3 4h3"/></symbol>
+    <symbol id="lecture" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
   </svg>
-
   <header class="entete">
     <div class="largeur barre">
-      <a class="identite" href="#haut"><img src="images/dphi.webp" alt="Dφ" width="50" height="50">Dominique DUGAST</a>
-      <nav aria-label="Sur cette page">
-        <a href="#wattmetre">Wattmètre</a>
-        <a href="#circuits">Circuits imprimés</a>
-        <a href="#modeles">Modèles 3D</a>
+      <a class="identite" href="index.html"><img src="images/dphi.webp" alt="Dφ" width="50" height="50">Dominique DUGAST</a>
+      <nav aria-label="Navigation principale" class="navigation">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <details id="projets">
+          <summary>Projets <svg aria-hidden="true"><use href="#angle"/></svg></summary>
+          <div class="liste">
+              <span class="groupe">Instrumentation</span>
+              <a href="wattmetre-ina228.html"><svg aria-hidden="true"><use href="#ecran"/></svg><span>Wattmètre INA228</span></a>
+              <span class="groupe">Circuits imprimés</span>
+              <a href="platine-experimentation.html"><svg aria-hidden="true"><use href="#carte"/></svg><span>Platine d’expérimentation</span></a>
+              <a href="amplificateur-tda7293.html"><svg aria-hidden="true"><use href="#signal"/></svg><span>Amplificateur audio TDA7293</span></a>
+              <span class="groupe">Modèles 3D</span>
+              <a href="boitier-multiwatt15v.html"><svg aria-hidden="true"><use href="#puce"/></svg><span>Boîtier Multiwatt15V</span></a>
+              <a href="resistance-1-ohm.html"><svg aria-hidden="true"><use href="#volume"/></svg><span>Résistance 1 Ω</span></a>
+          </div>
+        </details>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="github" target="_blank" rel="noopener" href="https://github.com/DDUGAST?tab=repositories" aria-label="Dépôts publics de Dominique DUGAST sur GitHub">GitHub <svg aria-hidden="true"><use href="#externe"/></svg></a>
+      <a class="github" href="https://github.com/DDUGAST?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#externe"/></svg></a>
     </div>
   </header>
-
-  <main>
-    <article id="wattmetre" aria-labelledby="titre">
+  <main id="contenu">
+    <article id="wattmetre" class="vedette" aria-labelledby="titre">
       <div class="projet">
         <div class="largeur presentation">
           <div class="texte">
             <p class="rubrique"><svg aria-hidden="true" viewBox="0 0 46 20"><path d="M1 10h10l4-7 6 14 5-10 3 3h16"/></svg>Instrumentation en courant continu</p>
             <h1 id="titre">Wattmètre <span>INA228</span></h1>
             <p class="intro">Ce wattmètre suit la consommation d’un montage en courant continu. Lors d’un essai de décharge, il mesure la capacité restituée par la batterie.</p>
-            <p>Un appui sur la tension, le courant ou la puissance ouvre la courbe correspondante. Deux compteurs indiquent l’énergie fournie (Wh) et la quantité d’électricité (Ah) depuis le début de l’essai.</p>
             <div class="actions">
-              <a class="principal" target="_blank" rel="noopener" href="https://dphi.ddugast.fr/electronique/Wattmetre_ina228/">Le montage sur Dφ <svg aria-hidden="true"><use href="#externe"/></svg></a>
-              <a class="secondaire" href="#logiciel">Le logiciel <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+              <a class="principal" href="wattmetre-ina228.html">Découvrir le projet <svg aria-hidden="true"><use href="#droite"/></svg></a>
+              <a class="secondaire" href="https://dphi.ddugast.fr/electronique/Wattmetre_ina228/" target="_blank" rel="noopener noreferrer">Le montage sur Dφ <svg aria-hidden="true"><use href="#externe"/></svg></a>
             </div>
           </div>
-
           <figure class="apercu" id="simulateur">
             <div class="dalle">
               <div class="afficheur-ina228">
@@ -112,75 +126,44 @@
           </script>
         </div>
       </div>
-
-      <section id="logiciel" class="largeur logiciel" aria-labelledby="titre-logiciel">
-        <div class="ligne">
-          <h2 id="titre-logiciel">Le logiciel embarqué</h2>
-          <span class="outils">C++ · PlatformIO · FreeRTOS</span>
-        </div>
-        <div class="etapes">
-          <section>
-            <h3><svg aria-hidden="true"><use href="#puce"/></svg>Acquisition sur ESP32-S3</h3>
-            <p>Un cœur de l’ESP32-S3 lit l’INA228 et horodate les mesures. L’acquisition se poursuit pendant que le second cœur actualise l’écran et écrit sur la carte microSD.</p>
-          </section>
-          <section>
-            <h3><svg aria-hidden="true"><use href="#ecran"/></svg>Écran et navigateur</h3>
-            <p>L’ESP32-S3 héberge une interface web accessible en Wi-Fi. Le téléphone et le wattmètre affichent la même courbe et partagent les commandes de mesure.</p>
-          </section>
-          <section>
-            <h3><svg aria-hidden="true"><use href="#memoire"/></svg>Enregistrement CSV</h3>
-            <p>Six cadences permettent d’adapter le relevé à la durée de l’essai. Les fichiers horodatés se récupèrent par USB-C et s’ouvrent dans un tableur.</p>
-          </section>
-        </div>
-        <details>
-          <summary>Étalonnage du zéro pour les essais de longue durée</summary>
-          <p>Un décalage de courant à peine perceptible à l’écran peut fausser le bilan d’une décharge de plusieurs heures. L’INA228 utilise deux registres distincts pour le courant et la quantité d’électricité. Chacun demande sa propre correction.</p>
-          <p>Pendant dix minutes sans courant dans le shunt, le logiciel mesure le décalage du courant et la dérive du compteur Q. L’ESP32-S3 mémorise les deux corrections pour les essais suivants.</p>
-        </details>
-      </section>
     </article>
-
-    <div class="autres">
-      <section id="circuits" class="largeur" aria-labelledby="titre-circuits">
+    <div class="largeur catalogue" id="realisations">
+      <section id="circuits" aria-labelledby="titre-circuits">
         <h2 id="titre-circuits">Circuits imprimés</h2>
-        <p>Les schémas et les tracés des circuits imprimés sont disponibles dans <a target="_blank" rel="noopener" href="https://u.easyeda.com/">EasyEDA</a>. Chaque projet dispose aussi d’une fiche sur <a target="_blank" rel="noopener" href="https://oshwlab.com/ddugast">OSHWLab</a>.</p>
-        <div class="circuit">
-          <h3>Platine d’expérimentation</h3>
-          <div class="liens">
-            <a target="_blank" rel="noopener" href="https://u.easyeda.com/account/user/projects/index/detail?project=f5aa92995c9443069e315eba4530656c&amp;listType=all">Projet EasyEDA</a>
-            <a target="_blank" rel="noopener" href="https://easyeda.com/editor#id=11053f2e7f4a479984a2797c0ddf1275">Ouvrir dans l’éditeur</a>
-            <a target="_blank" rel="noopener" href="https://oshwlab.com/ddugast/Platine-d-experimentation-V1.0">OSHWLab <svg aria-hidden="true"><use href="#externe"/></svg></a>
-          </div>
-        </div>
-        <div class="circuit">
-          <h3>Amplificateur audio à TDA7293</h3>
-          <div class="liens">
-            <a target="_blank" rel="noopener" href="https://u.easyeda.com/account/user/projects/index/detail?project=a4ac59e6691c474c9844bfa039a6cd5e&amp;listType=all">Projet EasyEDA</a>
-            <a target="_blank" rel="noopener" href="https://easyeda.com/editor#id=ae43c4bc40f54c4db816983b9b5af09f|0fbbc89c37c94b3f911d63ca952ff188">Ouvrir dans l’éditeur</a>
-            <a target="_blank" rel="noopener" href="https://oshwlab.com/ddugast/Amplificateur-audio-TDA7293">OSHWLab <svg aria-hidden="true"><use href="#externe"/></svg></a>
-          </div>
+        <div class="duo">
+          <a class="vignette v1" href="platine-experimentation.html">
+            <div class="motif" aria-hidden="true"><img src="platine-composants.webp" alt=""></div>
+            <div class="legende"><h3>Platine d’expérimentation</h3>
+              <p>Double face · 1 124 pastilles</p>
+            </div><svg aria-hidden="true"><use href="#droite"/></svg>
+          </a>
+          <a class="vignette v2" href="amplificateur-tda7293.html">
+            <div class="motif" aria-hidden="true"><img src="amplification.svg" alt=""></div>
+            <div class="legende"><h3>Amplificateur audio</h3>
+              <p>TDA7293 · Schéma et routage</p>
+            </div><svg aria-hidden="true"><use href="#droite"/></svg>
+          </a>
         </div>
       </section>
-
-      <section id="modeles" class="largeur" aria-labelledby="titre-modeles">
+      <section id="modeles" aria-labelledby="titre-modeles">
         <h2 id="titre-modeles">Modèles 3D</h2>
-        <div class="modeles">
-          <section>
-            <h3>Boîtier Multiwatt15V</h3>
-            <p>Conçu avec <a target="_blank" rel="noopener" href="https://www.tinkercad.com/">Tinkercad</a></p>
-            <iframe src="https://www.tinkercad.com/embed/f08UnUT9ipa?editbtn=1" title="Boîtier Multiwatt15V dans Tinkercad" loading="lazy" allowfullscreen></iframe>
-            <a target="_blank" rel="noopener" href="https://www.tinkercad.com/things/f08UnUT9ipa-tda7293">Voir le boîtier sur Tinkercad <svg aria-hidden="true"><use href="#externe"/></svg></a>
-          </section>
-          <section>
-            <h3>Résistance 1 Ω · 5 % · 0,25 W · 2,5 × 6,5 mm</h3>
-            <p>Conçue avec <a target="_blank" rel="noopener" href="https://www.autodesk.fr/">Fusion 360</a></p>
-            <iframe src="https://free12390.autodesk360.com/shares/public/SH30dd5QT870c25f12fcf5f6ec5be279ac22?mode=embed" title="Résistance de 1 ohm dans Autodesk Viewer" loading="lazy" allowfullscreen></iframe>
-            <a target="_blank" rel="noopener" href="https://free12390.autodesk360.com/g/projects/D20240127725281131/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uaW9yaUdJR3JUdmVRZWRWcjhWN00tUQ/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmtHSVFGMmduUTlDSnd5WUE1TDR0emc/viewer?version=1&amp;commentId=urn:adsk.comments:social.comment:569cccfbeb2b42a3a12a66fc70ca3832&amp;showComments=1">Voir la résistance sur Autodesk <svg aria-hidden="true"><use href="#externe"/></svg></a>
-          </section>
+        <div class="duo">
+          <a class="vignette v3" href="boitier-multiwatt15v.html">
+            <div class="motif" aria-hidden="true"><img src="multiwatt15v.svg" alt=""></div>
+            <div class="legende"><h3>Boîtier Multiwatt15V</h3>
+              <p>15 broches · Tinkercad</p>
+            </div><svg aria-hidden="true"><use href="#droite"/></svg>
+          </a>
+          <a class="vignette v4" href="resistance-1-ohm.html">
+            <div class="motif" aria-hidden="true"><img src="resistance-1-ohm.svg" alt=""></div>
+            <div class="legende"><h3>Résistance 1 Ω</h3>
+              <p>0,25 W · Fusion 360</p>
+            </div><svg aria-hidden="true"><use href="#droite"/></svg>
+          </a>
         </div>
       </section>
     </div>
-
+    <div class="bas">
     <section class="largeur contact" id="contact" aria-labelledby="titre-contact">
       <div>
         <h2 id="titre-contact">À propos de l’auteur</h2>
@@ -191,6 +174,7 @@
         <p>Questions techniques et collaborations<br><a href="mailto:contact@ddugast.fr">contact@ddugast.fr</a></p>
       </div>
     </section>
+    </div>
   </main>
   <footer>
     <div class="largeur">

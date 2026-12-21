@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platine d’expérimentation – Dominique DUGAST</title>
+  <meta name="author" content="Dominique DUGAST">
+  <meta name="description" content="Les deux faces de la platine d’expérimentation de Dominique DUGAST, son plan de masse et ses fichiers de conception EasyEDA.">
+  <link rel="icon" type="image/webp" href="images/dphi.webp">
+  <link rel="stylesheet" href="accueil.css?v=projets-1">
+  <script defer src="navigation.js?v=1"></script>
+  <noscript><style>.afficheur-ina228 iframe,.apercu figcaption,.activer-3d{display:none} .afficheur-ina228 img{display:block}</style></noscript>
+</head>
+<body id="haut">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <svg class="symboles" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="externe" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="puce" viewBox="0 0 24 24">
+      <rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>
+    </symbol>
+    <symbol id="memoire" viewBox="0 0 24 24">
+      <path d="M9 2h9a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zM10 6v3m3-3v3m3-3v3M8 16h8"/>
+    </symbol>
+    <symbol id="ecran" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="15" rx="2"/><path d="M9 21h6m-3-3v3M5 11h3l2-4 3 7 2-4h4"/>
+    </symbol>
+    <symbol id="courbe" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l4-5 4 3 6-8"/></symbol>
+    <symbol id="energie" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
+    <symbol id="fleche" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="droite" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="carte" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><path d="M8 3v6l4 4v8m4-18v5m5 7h-5"/><circle cx="7" cy="15" r="1"/><circle cx="16" cy="10" r="1"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+    <symbol id="signal" viewBox="0 0 24 24"><path d="M2 12h3l3-7 4 14 4-11 3 4h3"/></symbol>
+    <symbol id="lecture" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+  </svg>
+  <header class="entete">
+    <div class="largeur barre">
+      <a class="identite" href="index.html"><img src="images/dphi.webp" alt="Dφ" width="50" height="50">Dominique DUGAST</a>
+      <nav aria-label="Navigation principale" class="navigation">
+        <a href="index.html">Accueil</a>
+        <details id="projets" class="courant">
+          <summary>Projets <svg aria-hidden="true"><use href="#angle"/></svg></summary>
+          <div class="liste">
+              <span class="groupe">Instrumentation</span>
+              <a href="wattmetre-ina228.html"><svg aria-hidden="true"><use href="#ecran"/></svg><span>Wattmètre INA228</span></a>
+              <span class="groupe">Circuits imprimés</span>
+              <a href="platine-experimentation.html" aria-current="page"><svg aria-hidden="true"><use href="#carte"/></svg><span>Platine d’expérimentation</span></a>
+              <a href="amplificateur-tda7293.html"><svg aria-hidden="true"><use href="#signal"/></svg><span>Amplificateur audio TDA7293</span></a>
+              <span class="groupe">Modèles 3D</span>
+              <a href="boitier-multiwatt15v.html"><svg aria-hidden="true"><use href="#puce"/></svg><span>Boîtier Multiwatt15V</span></a>
+              <a href="resistance-1-ohm.html"><svg aria-hidden="true"><use href="#volume"/></svg><span>Résistance 1 Ω</span></a>
+          </div>
+        </details>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="github" href="https://github.com/DDUGAST?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#externe"/></svg></a>
+    </div>
+  </header>
+  <main id="contenu">
+    <article aria-labelledby="titre">
+      <div class="projet">
+        <div class="largeur chemin">
+          <a class="retour" href="index.html"><svg aria-hidden="true"><use href="#droite"/></svg> Tous les projets</a>
+          <span aria-hidden="true">/</span><span>Circuits imprimés</span>
+        </div>
+        <div class="largeur presentation">
+          <div class="texte">
+            <h1 id="titre">Platine <span>d’expérimentation</span></h1>
+            <p class="intro">Une platine double face pour souder et essayer un montage avant de dessiner son circuit imprimé définitif.</p>
+            <p>Cette version reprend le principe de la Cyrob Proto Board de Phildem. Les 1 124 pastilles carrées sont percées à 0,8 mm. Le plan de masse se trouve du côté des composants.</p>
+            <div class="actions">
+              <a class="principal" href="#fichiers">Fichiers de conception <svg aria-hidden="true"><use href="#droite"/></svg></a>
+              <a class="secondaire" href="https://dphi.ddugast.fr/electronique/platine-experimentation/" target="_blank" rel="noopener noreferrer">La fabrication sur Dφ <svg aria-hidden="true"><use href="#externe"/></svg></a>
+            </div>
+          </div>
+          <figure class="plastique">
+            <div class="faces">
+              <a href="platine-composants.webp" target="_blank" rel="noopener"><img src="platine-composants.webp" alt="Face composants de la platine, vue agrandie" width="1309" height="1668">Face composants <svg aria-hidden="true"><use href="#externe"/></svg></a>
+              <a href="platine-cuivre.webp" target="_blank" rel="noopener"><img src="platine-cuivre.webp" alt="Face cuivre de la platine, vue agrandie" width="1324" height="1688">Face cuivre <svg aria-hidden="true"><use href="#externe"/></svg></a>
+            </div>
+            <figcaption>78,74 × 100,46 mm</figcaption>
+          </figure>
+        </div>
+      </div>
+      <section class="largeur fichiers" aria-labelledby="titre-fichiers" id="fichiers">
+        <h2 id="titre-fichiers">Fichiers de conception</h2>
+        <ul class="ressources">
+        <li><a href="https://easyeda.com/editor#id=11053f2e7f4a479984a2797c0ddf1275" rel="noopener noreferrer" target="_blank"><span>Éditeur EasyEDA <svg aria-hidden="true"><use href="#externe"/></svg></span><small>Consulter le dessin dans l’éditeur.</small></a></li>
+        <li><a href="https://oshwlab.com/ddugast/Platine-d-experimentation-V1.0" rel="noopener noreferrer" target="_blank"><span>Fiche OSHWLab <svg aria-hidden="true"><use href="#externe"/></svg></span><small>Voir la présentation et les fichiers du projet.</small></a></li>
+        <li><a href="https://u.easyeda.com/account/user/projects/index/detail?project=f5aa92995c9443069e315eba4530656c&amp;listType=all" rel="noopener noreferrer" target="_blank"><span>Projet EasyEDA <svg aria-hidden="true"><use href="#externe"/></svg></span><small>Accéder au projet dans l’espace EasyEDA.</small></a></li>
+        </ul>
+        <p class="note">Certaines vues de <a href="https://u.easyeda.com/" target="_blank" rel="noopener noreferrer">EasyEDA</a> demandent une connexion. Les deux circuits sont aussi référencés sur <a target="_blank" rel="noopener noreferrer" href="https://oshwlab.com/ddugast">OSHWLab</a>.</p>
+      </section>
+    </article>
+    <nav class="largeur suite" aria-label="Parcourir les réalisations">
+      <a class="retour" href="index.html"><svg aria-hidden="true"><use href="#droite"/></svg> Tous les projets</a>
+      <a href="amplificateur-tda7293.html"><span><small>Projet suivant</small>Amplificateur audio TDA7293</span> <svg aria-hidden="true"><use href="#droite"/></svg></a>
+    </nav>
+    <div class="bas">
+    <section class="largeur contact court" id="contact" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Contact</h2>
+      <p>Dominique DUGAST (Dφ) <span aria-hidden="true">·</span> <a href="mailto:contact@ddugast.fr">contact@ddugast.fr</a></p>
+    </section>
+    </div>
+  </main>
+  <footer>
+    <div class="largeur">
+      <span>© 2024–2026 Dominique DUGAST. Tous droits réservés.</span>
+      <a href="#haut">Haut de page <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

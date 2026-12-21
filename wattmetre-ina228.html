@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wattmètre INA228 – Dominique DUGAST</title>
+  <meta name="author" content="Dominique DUGAST">
+  <meta name="description" content="Mesure de la consommation et suivi de la décharge d’une batterie avec l’INA228 et l’ESP32-S3. Simulateur interactif et logiciel embarqué.">
+  <link rel="icon" type="image/webp" href="images/dphi.webp">
+  <link rel="stylesheet" href="accueil.css?v=projets-1">
+  <script defer src="navigation.js?v=1"></script>
+  <noscript><style>.afficheur-ina228 iframe,.apercu figcaption,.activer-3d{display:none} .afficheur-ina228 img{display:block}</style></noscript>
+</head>
+<body id="haut">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <svg class="symboles" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="externe" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="puce" viewBox="0 0 24 24">
+      <rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>
+    </symbol>
+    <symbol id="memoire" viewBox="0 0 24 24">
+      <path d="M9 2h9a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zM10 6v3m3-3v3m3-3v3M8 16h8"/>
+    </symbol>
+    <symbol id="ecran" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="15" rx="2"/><path d="M9 21h6m-3-3v3M5 11h3l2-4 3 7 2-4h4"/>
+    </symbol>
+    <symbol id="courbe" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l4-5 4 3 6-8"/></symbol>
+    <symbol id="energie" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
+    <symbol id="fleche" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="droite" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="carte" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><path d="M8 3v6l4 4v8m4-18v5m5 7h-5"/><circle cx="7" cy="15" r="1"/><circle cx="16" cy="10" r="1"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+    <symbol id="signal" viewBox="0 0 24 24"><path d="M2 12h3l3-7 4 14 4-11 3 4h3"/></symbol>
+    <symbol id="lecture" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+  </svg>
+  <header class="entete">
+    <div class="largeur barre">
+      <a class="identite" href="index.html"><img src="images/dphi.webp" alt="Dφ" width="50" height="50">Dominique DUGAST</a>
+      <nav aria-label="Navigation principale" class="navigation">
+        <a href="index.html">Accueil</a>
+        <details id="projets" class="courant">
+          <summary>Projets <svg aria-hidden="true"><use href="#angle"/></svg></summary>
+          <div class="liste">
+              <span class="groupe">Instrumentation</span>
+              <a href="wattmetre-ina228.html" aria-current="page"><svg aria-hidden="true"><use href="#ecran"/></svg><span>Wattmètre INA228</span></a>
+              <span class="groupe">Circuits imprimés</span>
+              <a href="platine-experimentation.html"><svg aria-hidden="true"><use href="#carte"/></svg><span>Platine d’expérimentation</span></a>
+              <a href="amplificateur-tda7293.html"><svg aria-hidden="true"><use href="#signal"/></svg><span>Amplificateur audio TDA7293</span></a>
+              <span class="groupe">Modèles 3D</span>
+              <a href="boitier-multiwatt15v.html"><svg aria-hidden="true"><use href="#puce"/></svg><span>Boîtier Multiwatt15V</span></a>
+              <a href="resistance-1-ohm.html"><svg aria-hidden="true"><use href="#volume"/></svg><span>Résistance 1 Ω</span></a>
+          </div>
+        </details>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="github" href="https://github.com/DDUGAST?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#externe"/></svg></a>
+    </div>
+  </header>
+  <main id="contenu">
+    <article aria-labelledby="titre">
+      <div class="projet">
+        <div class="largeur chemin">
+          <a class="retour" href="index.html"><svg aria-hidden="true"><use href="#droite"/></svg> Tous les projets</a>
+          <span aria-hidden="true">/</span><span>Instrumentation</span>
+        </div>
+        <div class="largeur presentation">
+          <div class="texte" id="wattmetre">
+            <h1 id="titre">Wattmètre <span>INA228</span></h1>
+            <p class="intro">L’INA228 mesure la tension et le courant. L’ESP32-S3 affiche les valeurs sur l’écran tactile Guition JC3248W535 et les transmet en Wi-Fi.</p>
+            <p>Un appui sur la tension, le courant ou la puissance ouvre la courbe correspondante. La page E/Q affiche l’énergie en joules et en wattheures, ainsi que la quantité d’électricité en coulombs et en ampères-heures.</p>
+            <div class="actions">
+              <a class="principal" href="https://dphi.ddugast.fr/electronique/Wattmetre_ina228/" target="_blank" rel="noopener noreferrer">Le montage sur Dφ <svg aria-hidden="true"><use href="#externe"/></svg></a>
+              <a class="secondaire" href="#logiciel">Le logiciel <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+            </div>
+          </div>
+          <figure class="apercu" id="simulateur">
+            <div class="dalle">
+              <div class="afficheur-ina228">
+                <img src="ina228-mesures.png" width="480" height="320"
+                     alt="Mesures de tension, de courant et de puissance sur le wattmètre INA228.">
+                <iframe title="Simulateur interactif du wattmètre INA228"
+                        src="./simulateur-ina228.html?integre=1&amp;v=2"
+                        width="480" height="320" aria-describedby="aide-ina228"></iframe>
+              </div>
+            </div>
+            <figcaption>
+              <span id="aide-ina228">Sélectionnez une mesure pour afficher sa courbe.</span>
+              <a href="./simulateur-ina228.html" target="_blank" rel="noopener">
+                Ouvrir le simulateur en grand <svg aria-hidden="true"><use href="#externe"/></svg>
+              </a>
+            </figcaption>
+          </figure>
+          <script>
+            // Dφ héberge le simulateur de référence. L'écran local assure la continuité
+            // si le serveur ne répond pas ou si le navigateur refuse l'intégration.
+            (() => {
+              const figure = document.getElementById('simulateur');
+              const local = figure.querySelector('iframe');
+              const agrandir = figure.querySelector('figcaption a');
+              const source = new URL('https://dphi.ddugast.fr/electronique/Wattmetre_ina228/simulateur-ina228.html');
+              const distant = local.cloneNode(false);
+              distant.style.visibility = 'hidden';
+              distant.src = source.href + '?integre=1&origine=github';
+
+              function terminer(actif) {
+                clearTimeout(delai);
+                window.removeEventListener('message', reception);
+                if (!actif) {
+                  distant.remove();
+                  return;
+                }
+                agrandir.href = source.href;
+                // Un essai déjà commencé sur la copie locale doit pouvoir se terminer.
+                if (document.activeElement === local) {
+                  distant.remove();
+                  return;
+                }
+                local.remove();
+                distant.style.removeProperty('visibility');
+              }
+              function reception(e) {
+                if (e.origin === source.origin && e.source === distant.contentWindow &&
+                    e.data === 'dphi-ina228-pret') terminer(true);
+              }
+              const delai = window.setTimeout(() => terminer(false), 8000);
+              window.addEventListener('message', reception);
+              local.after(distant);
+            })();
+          </script>
+        </div>
+      </div>
+      <section id="logiciel" class="largeur logiciel" aria-labelledby="titre-logiciel">
+        <div class="ligne">
+          <h2 id="titre-logiciel">Le logiciel embarqué</h2>
+          <span class="outils">C++ · PlatformIO · FreeRTOS</span>
+        </div>
+        <div class="etapes">
+          <section>
+            <h3><svg aria-hidden="true"><use href="#puce"/></svg>Acquisition sur ESP32-S3</h3>
+            <p>Un cœur de l’ESP32-S3 lit l’INA228 et horodate les mesures. L’acquisition se poursuit pendant que le second cœur actualise l’écran et écrit sur la carte microSD.</p>
+          </section>
+          <section>
+            <h3><svg aria-hidden="true"><use href="#ecran"/></svg>Écran et navigateur</h3>
+            <p>L’ESP32-S3 héberge une interface web accessible en Wi-Fi. Le téléphone et le wattmètre affichent la même courbe et partagent les commandes de mesure.</p>
+          </section>
+          <section>
+            <h3><svg aria-hidden="true"><use href="#memoire"/></svg>Enregistrement CSV</h3>
+            <p>Six cadences permettent d’adapter le relevé à la durée de l’essai. Les fichiers horodatés se récupèrent par USB-C et s’ouvrent dans un tableur.</p>
+          </section>
+        </div>
+        <details>
+          <summary>Étalonnage du zéro pour les essais de longue durée</summary>
+          <p>Un décalage de courant à peine perceptible à l’écran peut fausser le bilan d’une décharge de plusieurs heures. L’INA228 utilise deux registres distincts pour le courant et la quantité d’électricité. Chacun demande sa propre correction.</p>
+          <p>Pendant dix minutes sans courant dans le shunt, le logiciel mesure le décalage du courant et la dérive du compteur Q. L’ESP32-S3 mémorise les deux corrections pour les essais suivants.</p>
+        </details>
+      </section>
+    </article>
+    <nav class="largeur suite" aria-label="Parcourir les réalisations">
+      <a class="retour" href="index.html"><svg aria-hidden="true"><use href="#droite"/></svg> Tous les projets</a>
+      <a href="platine-experimentation.html"><span><small>Projet suivant</small>Platine d’expérimentation</span> <svg aria-hidden="true"><use href="#droite"/></svg></a>
+    </nav>
+    <div class="bas">
+    <section class="largeur contact court" id="contact" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Contact</h2>
+      <p>Dominique DUGAST (Dφ) <span aria-hidden="true">·</span> <a href="mailto:contact@ddugast.fr">contact@ddugast.fr</a></p>
+    </section>
+    </div>
+  </main>
+  <footer>
+    <div class="largeur">
+      <span>© 2024–2026 Dominique DUGAST. Tous droits réservés.</span>
+      <a href="#haut">Haut de page <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

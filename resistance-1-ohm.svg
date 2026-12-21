@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img">
+<title>Résistance axiale de 1 Ω à 5 %</title>
+
+<defs>
+ <linearGradient id="fil" x2="0" y2="1"><stop stop-color="#4c657a"/><stop offset=".23" stop-color="#c5d5e0"/><stop offset=".46" stop-color="#f8fdff"/><stop offset=".75" stop-color="#90a5b6"/><stop offset="1" stop-color="#455a6b"/></linearGradient>
+ <linearGradient id="corps" x2="0" y2="1"><stop stop-color="#ab7a43"/><stop offset=".13" stop-color="#edc58b"/><stop offset=".34" stop-color="#ffe2b2"/><stop offset=".59" stop-color="#f4ce98"/><stop offset=".92" stop-color="#ce975a"/><stop offset="1" stop-color="#895c30"/></linearGradient>
+ <linearGradient id="or" x2="0" y2="1"><stop stop-color="#895509"/><stop offset=".13" stop-color="#d19614"/><stop offset=".36" stop-color="#ffeb88"/><stop offset=".54" stop-color="#dca920"/><stop offset=".8" stop-color="#ae7307"/><stop offset="1" stop-color="#744507"/></linearGradient>
+ <linearGradient id="reflet" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white" stop-opacity=".28"/><stop offset=".51" stop-color="white" stop-opacity="0"/><stop offset="1" stop-opacity=".18"/></linearGradient>
+ <path id="profil" d="M80 90Q80 52 102 52H122C137 52 134 58 147 58H213C226 58 223 52 238 52H258Q280 52 280 90T258 128H238C223 128 226 122 213 122H147C134 122 137 128 122 128H102Q80 128 80 90Z"/>
+ <clipPath id="decoupe"><use href="#profil"/></clipPath>
+</defs>
+<path d="M13 85H347V95H13Z" rx="3" fill="url(#fil)" stroke="#526678" stroke-width=".6"/>
+<use href="#profil" fill="url(#corps)"/>
+<g clip-path="url(#decoupe)">
+ <path d="M108 45C102 62 102 118 108 135H124C119 118 119 62 124 45Z" fill="#743611"/>
+ <path d="M145 48Q141 90 145 132H161Q158 90 161 48Z" fill="#15171c"/>
+ <path d="M180 43V137H196V43Z" fill="url(#or)"/>
+ <path d="M238 45C244 62 244 118 238 135H254C260 118 260 62 254 45Z" fill="url(#or)"/>
+ <use href="#profil" fill="url(#reflet)"/>
+</g><use href="#profil" fill="none" stroke="#855321" stroke-width="1"/>
+
+</svg>

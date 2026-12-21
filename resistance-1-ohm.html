@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résistance 1 Ω – Dominique DUGAST</title>
+  <meta name="author" content="Dominique DUGAST">
+  <meta name="description" content="Une résistance axiale de 1 Ω, 0,25 W et 5 % de tolérance, modélisée sous Fusion 360. Dimensions et code des couleurs.">
+  <link rel="icon" type="image/webp" href="images/dphi.webp">
+  <link rel="stylesheet" href="accueil.css?v=projets-1">
+  <script defer src="navigation.js?v=1"></script>
+  <noscript><style>.afficheur-ina228 iframe,.apercu figcaption,.activer-3d{display:none} .afficheur-ina228 img{display:block}</style></noscript>
+</head>
+<body id="haut">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <svg class="symboles" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="externe" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="puce" viewBox="0 0 24 24">
+      <rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>
+    </symbol>
+    <symbol id="memoire" viewBox="0 0 24 24">
+      <path d="M9 2h9a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zM10 6v3m3-3v3m3-3v3M8 16h8"/>
+    </symbol>
+    <symbol id="ecran" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="15" rx="2"/><path d="M9 21h6m-3-3v3M5 11h3l2-4 3 7 2-4h4"/>
+    </symbol>
+    <symbol id="courbe" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l4-5 4 3 6-8"/></symbol>
+    <symbol id="energie" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
+    <symbol id="fleche" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="droite" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="carte" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><path d="M8 3v6l4 4v8m4-18v5m5 7h-5"/><circle cx="7" cy="15" r="1"/><circle cx="16" cy="10" r="1"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+    <symbol id="signal" viewBox="0 0 24 24"><path d="M2 12h3l3-7 4 14 4-11 3 4h3"/></symbol>
+    <symbol id="lecture" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+  </svg>
+  <header class="entete">
+    <div class="largeur barre">
+      <a class="identite" href="index.html"><img src="images/dphi.webp" alt="Dφ" width="50" height="50">Dominique DUGAST</a>
+      <nav aria-label="Navigation principale" class="navigation">
+        <a href="index.html">Accueil</a>
+        <details id="projets" class="courant">
+          <summary>Projets <svg aria-hidden="true"><use href="#angle"/></svg></summary>
+          <div class="liste">
+              <span class="groupe">Instrumentation</span>
+              <a href="wattmetre-ina228.html"><svg aria-hidden="true"><use href="#ecran"/></svg><span>Wattmètre INA228</span></a>
+              <span class="groupe">Circuits imprimés</span>
+              <a href="platine-experimentation.html"><svg aria-hidden="true"><use href="#carte"/></svg><span>Platine d’expérimentation</span></a>
+              <a href="amplificateur-tda7293.html"><svg aria-hidden="true"><use href="#signal"/></svg><span>Amplificateur audio TDA7293</span></a>
+              <span class="groupe">Modèles 3D</span>
+              <a href="boitier-multiwatt15v.html"><svg aria-hidden="true"><use href="#puce"/></svg><span>Boîtier Multiwatt15V</span></a>
+              <a href="resistance-1-ohm.html" aria-current="page"><svg aria-hidden="true"><use href="#volume"/></svg><span>Résistance 1 Ω</span></a>
+          </div>
+        </details>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="github" href="https://github.com/DDUGAST?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#externe"/></svg></a>
+    </div>
+  </header>
+  <main id="contenu">
+    <article aria-labelledby="titre">
+      <div class="projet">
+        <div class="largeur chemin">
+          <a class="retour" href="index.html"><svg aria-hidden="true"><use href="#droite"/></svg> Tous les projets</a>
+          <span aria-hidden="true">/</span><span>Modèles 3D</span>
+        </div>
+        <div class="largeur presentation">
+          <div class="texte">
+            <h1 id="titre">Résistance <span>1 Ω</span></h1>
+            <p class="intro">Cette résistance axiale de 0,25 W a été modélisée sous <a href="https://www.autodesk.fr/" target="_blank" rel="noopener noreferrer">Fusion 360 <svg aria-hidden="true"><use href="#externe"/></svg></a>. Son corps mesure 6,5 mm de long pour un diamètre de 2,5 mm.</p>
+            <p>Les deux premiers anneaux, marron et noir, donnent le nombre 10. Le troisième, doré, applique le facteur 0,1. Le dernier anneau doré indique une tolérance de ±5 %.</p>
+            <div class="actions">
+              <button type="button" class="principal activer-3d" aria-controls="modele" aria-expanded="false"><svg aria-hidden="true"><use href="#volume"/></svg> Manipuler en 3D</button>
+              <a class="secondaire" href="https://free12390.autodesk360.com/shares/public/SH30dd5QT870c25f12fcf5f6ec5be279ac22?mode=embed" target="_blank" rel="noopener noreferrer">Ouvrir dans Autodesk Viewer <svg aria-hidden="true"><use href="#externe"/></svg></a>
+            </div>
+            <p class="note"><a href="https://free12390.autodesk360.com/g/projects/D20240127725281131/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uaW9yaUdJR3JUdmVRZWRWcjhWN00tUQ/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmtHSVFGMmduUTlDSnd5WUE1TDR0emc/viewer?version=1&amp;commentId=urn:adsk.comments:social.comment:569cccfbeb2b42a3a12a66fc70ca3832&amp;showComments=1" target="_blank" rel="noopener noreferrer">Espace du projet Autodesk <svg aria-hidden="true"><use href="#externe"/></svg></a> · Connexion requise</p>
+          </div>
+          <figure class="dessin">
+            <img src="resistance-1-ohm.svg" alt="Résistance axiale à quatre anneaux marron, noir, or et or" width="360" height="180">
+            <figcaption>1 Ω · ±5 % · 0,25 W</figcaption>
+          </figure>
+        </div>
+      </div>
+      <section id="modele" class="largeur modele" aria-labelledby="titre-modele" hidden>
+        <div class="ligne">
+          <h2 id="titre-modele" tabindex="-1">Résistance 1 Ω en 3D</h2>
+          <button type="button" class="fermer">Fermer la vue 3D</button>
+        </div>
+        <iframe title="Vue 3D du projet Résistance 1 Ω" data-src="https://free12390.autodesk360.com/shares/public/SH30dd5QT870c25f12fcf5f6ec5be279ac22?mode=embed" allowfullscreen></iframe>
+        <p>Si la vue ne s’affiche pas, <a href="https://free12390.autodesk360.com/shares/public/SH30dd5QT870c25f12fcf5f6ec5be279ac22?mode=embed" target="_blank" rel="noopener noreferrer">ouvrez le modèle dans un nouvel onglet <svg aria-hidden="true"><use href="#externe"/></svg></a>.</p>
+      </section>
+    </article>
+    <nav class="largeur suite" aria-label="Parcourir les réalisations">
+      <a class="retour" href="index.html"><svg aria-hidden="true"><use href="#droite"/></svg> Tous les projets</a>
+      <a href="wattmetre-ina228.html"><span><small>Projet suivant</small>Wattmètre INA228</span> <svg aria-hidden="true"><use href="#droite"/></svg></a>
+    </nav>
+    <div class="bas">
+    <section class="largeur contact court" id="contact" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Contact</h2>
+      <p>Dominique DUGAST (Dφ) <span aria-hidden="true">·</span> <a href="mailto:contact@ddugast.fr">contact@ddugast.fr</a></p>
+    </section>
+    </div>
+  </main>
+  <footer>
+    <div class="largeur">
+      <span>© 2024–2026 Dominique DUGAST. Tous droits réservés.</span>
+      <a href="#haut">Haut de page <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
